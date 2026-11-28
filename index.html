@@ -1,638 +1,227 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sifatli Fasad - Mirjalol Abdusattorov | Premium Fasad Dizayni</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<title>Sifatli Fasad - Mirjalol Abdusattorov | Premium Fasad Dizayni</title>
+<meta name="description" content="Sifatli Fasad: premium fasad dizayni, zamonaviy villalar va individual loyihalar. Tyaga ustun, biz bilan yuksaling.">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --accent:#0071e3;--btn:#0071e3;
+  --bg:#fbfbfd;--surface:#f5f5f7;--card:#ffffff;
+  --text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.1);
+  --nav:rgba(251,251,253,.8);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.25,.1,.25,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{--accent:#2997ff;--bg:#000;--surface:#161617;--card:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;--line:rgba(255,255,255,.16);--nav:rgba(0,0,0,.72)}
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
-        body {
-            background: #f8f9fa;
-            color: #333;
-            line-height: 1.6;
-        }
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav-in{max-width:1080px;margin:0 auto;height:48px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:600;font-size:17px;letter-spacing:-.02em}
+.nav-links{display:flex;gap:28px;font-size:12px}
+.nav-links a{padding:15px 0;opacity:.8;transition:opacity .3s var(--ease)}
+.nav-links a:hover{opacity:1}
 
-        /* HEADER */
-        header {
-            background: white;
-            padding: 15px 5%;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* HERO */
+.hero{position:relative;min-height:88vh;min-height:88svh;display:grid;place-items:center;text-align:center;color:#fff;padding:96px 22px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.68)),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200') center/cover}
+.eyebrow{font-size:17px;font-weight:600;opacity:.85;margin-bottom:10px}
+.hero h1{font-size:clamp(46px,9vw,104px);line-height:1.02;font-weight:700;letter-spacing:-.045em;margin-bottom:18px}
+.tagline{font-size:clamp(21px,3vw,32px);font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:620px;margin:0 auto 34px;opacity:.88}
+.actions{display:flex;gap:14px 28px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:980px;background:var(--btn);color:#fff;font-size:17px;font-weight:500;transition:transform .3s var(--ease),filter .3s var(--ease)}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:scale(.97)}
+.link{font-size:17px;color:#2997ff;min-height:44px;display:inline-flex;align-items:center}
+.link:hover{text-decoration:underline}
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 22px;
-            font-weight: bold;
-        }
+/* STATS */
+.stats{max-width:1080px;margin:0 auto;padding:72px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.stat-n{display:block;font-size:clamp(38px,5.5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.stat-l{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #dc2626, #1e3a8a);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-        }
+/* SECTIONS */
+.sec{padding:100px 22px;scroll-margin-top:48px}
+.wrap{max-width:1080px;margin:0 auto}
+.sec h2{text-align:center;font-size:clamp(32px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.035em;margin-bottom:14px}
+.sub{text-align:center;font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:620px;margin:0 auto 56px}
+.alt{background:var(--surface)}
 
-        .logo-text {
-            color: #1e3a8a;
-        }
+/* SERVICES */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.svc{background:var(--card);border-radius:28px;padding:44px 40px;min-height:230px}
+.svc small{display:block;font-size:14px;font-weight:600;color:var(--accent);margin-bottom:14px}
+.svc h3{font-size:28px;line-height:1.14;font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
+.svc p{font-size:17px;color:var(--muted)}
 
-        .logo-text span {
-            color: #dc2626;
-        }
+/* WORKS */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.work{background:var(--card);border-radius:28px;overflow:hidden}
+.media{aspect-ratio:4/5;overflow:hidden;background:#111}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.work:hover .media img,.work:hover .media video{transform:scale(1.03)}
+.cap{padding:22px 26px 28px}
+.cap h3{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.cap p{font-size:15px;color:var(--muted)}
 
-        nav a {
-            margin-left: 20px;
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+/* YOUTUBE */
+.dark{background:#000;color:#f5f5f7}
+.dark .sub{color:#a1a1a6}
+.center{text-align:center}
 
-        nav a:hover {
-            color: #dc2626;
-        }
+/* CONTACT */
+.person{text-align:center;margin-bottom:28px}
+.person h3{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.person p{color:var(--muted);font-size:17px}
+.list{max-width:640px;margin:0 auto;background:var(--card);border-radius:22px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 24px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+a.row{transition:background .3s var(--ease)}
+a.row:hover{background:var(--surface)}
+.row small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.row span.v{font-size:17px;font-weight:500}
+.row i{font-style:normal;color:var(--muted);font-size:22px}
+.cta{margin-top:36px;text-align:center}
 
-        /* HERO */
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            background: linear-gradient(rgba(30, 58, 138, 0.85), rgba(220, 38, 38, 0.85)), 
-                        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200') center/cover;
-            color: white;
-            position: relative;
-        }
+/* FOOTER */
+footer{background:var(--surface);text-align:center;padding:32px 22px calc(32px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--muted)}
+footer b{display:block;font-size:17px;color:var(--text);letter-spacing:-.02em;margin-bottom:6px}
 
-        .hero h1 {
-            font-size: 56px;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-            letter-spacing: 2px;
-        }
+/* MOTION */
+html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}html.js .reveal{opacity:1;transform:none}}
 
-        .hero .tagline {
-            font-size: 24px;
-            color: #fbbf24;
-            margin-bottom: 20px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        .hero p {
-            font-size: 20px;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            opacity: 0.95;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 15px 35px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, #dc2626, #fbbf24);
-            color: white;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 3px solid white;
-            color: white;
-        }
-
-        /* STATISTIKA */
-        .stats {
-            background: white;
-            padding: 50px 5%;
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            flex-wrap: wrap;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 48px;
-            font-weight: bold;
-            color: #dc2626;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 16px;
-            color: #666;
-            text-transform: uppercase;
-        }
-
-        /* BO'LIMLAR */
-        section {
-            padding: 80px 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 40px;
-            margin-bottom: 15px;
-            color: #1e3a8a;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 50px;
-            font-size: 18px;
-        }
-
-        /* XIZMATLAR */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .service-card {
-            background: white;
-            padding: 35px 25px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
-            border-top: 4px solid #dc2626;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .service-icon {
-            font-size: 50px;
-            margin-bottom: 15px;
-        }
-
-        .service-card h3 {
-            color: #1e3a8a;
-            margin-bottom: 10px;
-            font-size: 22px;
-        }
-
-        .service-card p {
-            color: #666;
-        }
-
-        /* PORTFOLIO */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .work-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .work-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .work-card img, .work-card video {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-            display: block;
-            background: #111;
-        }
-
-        .work-info {
-            padding: 25px;
-        }
-
-        .work-info h3 {
-            margin-bottom: 10px;
-            color: #1e3a8a;
-            font-size: 22px;
-        }
-
-        .work-info p {
-            color: #666;
-            font-size: 15px;
-        }
-
-        /* YOUTUBE */
-        .youtube-section {
-            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-            color: white;
-            padding: 80px 5%;
-            text-align: center;
-        }
-
-        .youtube-section .section-title {
-            color: white;
-        }
-
-        .youtube-section .section-subtitle {
-            color: rgba(255,255,255,0.9);
-        }
-
-        .youtube-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 18px 40px;
-            background: white;
-            color: #dc2626;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 18px;
-            transition: transform 0.3s;
-        }
-
-        .youtube-btn:hover {
-            transform: scale(1.05);
-        }
-
-        /* ALOQA */
-        .contact-section {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-            color: white;
-            padding: 80px 5%;
-        }
-
-        .contact-section .section-title {
-            color: white;
-        }
-
-        .contact-section .section-subtitle {
-            color: rgba(255,255,255,0.9);
-        }
-
-        .contact-container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 25px;
-            padding: 50px 30px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-        }
-
-        .contact-name {
-            text-align: center;
-            color: #1e3a8a;
-            margin-bottom: 10px;
-            font-size: 32px;
-        }
-
-        .contact-role {
-            text-align: center;
-            color: #dc2626;
-            margin-bottom: 30px;
-            font-size: 16px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin: 15px 0;
-            padding: 18px;
-            background: #f8f9fa;
-            border-radius: 12px;
-            transition: transform 0.3s, background 0.3s;
-            text-decoration: none;
-            color: #333;
-        }
-
-        .contact-item:hover {
-            transform: translateX(10px);
-            background: #e5e7eb;
-        }
-
-        .contact-item .icon {
-            font-size: 28px;
-            margin-right: 15px;
-        }
-
-        .contact-item .text {
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .contact-item .label {
-            font-size: 13px;
-            color: #666;
-            display: block;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 25px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 15px;
-            transition: transform 0.3s;
-            color: white;
-        }
-
-        .social-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
-        .whatsapp { background: #25d366; }
-        .youtube { background: #ff0000; }
-
-        /* FOOTER */
-        footer {
-            background: #111827;
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
-
-        footer .logo-text {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        /* MOBIL */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 36px; }
-            .hero .tagline { font-size: 18px; }
-            .hero p { font-size: 16px; }
-            .section-title { font-size: 28px; }
-            .stat-number { font-size: 36px; }
-            nav a { margin-left: 10px; font-size: 14px; }
-            .logo { font-size: 18px; }
-            .logo-icon { width: 38px; height: 38px; font-size: 20px; }
-        }
-    </style>
+/* MOBILE */
+@media (max-width:734px){
+  .nav-links{gap:20px}
+  .nav-links a:first-child{display:none}
+  .stats{grid-template-columns:repeat(2,1fr);gap:40px 16px;padding:56px 22px}
+  .sec{padding:72px 22px}
+  .grid2{grid-template-columns:1fr}
+  .svc{padding:32px 28px;min-height:0}
+  .works{grid-template-columns:1fr}
+  .row{padding:12px 20px}
+}
+</style>
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <div class="logo">
-            <div class="logo-icon">🏛️</div>
-            <div class="logo-text">SIFATLI <span>FASAD</span></div>
-        </div>
-        <nav>
-            <a href="#home">Bosh sahifa</a>
-            <a href="#services">Xizmatlar</a>
-            <a href="#works">Ishlar</a>
-            <a href="#contact">Aloqa</a>
-        </nav>
-    </header>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home" aria-label="Sifatli Fasad, bosh sahifa">Sifatli Fasad</a>
+    <nav class="nav-links" aria-label="Asosiy menyu">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#services">Xizmatlar</a>
+      <a href="#works">Ishlar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <h1>SIFATLI FASAD</h1>
-        <div class="tagline">Tyaga Ustun • Biz Bilan Yuksaling</div>
-        <p>Premium fasad dizayni — Zamonaviy villa va xonadonlar uchun professional yechimlar. O'z loyihangizni bugun boshlang!</p>
-        
-        <div class="hero-buttons">
-            <a href="https://wa.me/998900009033" class="btn btn-primary">💬 WhatsApp orqali bog'lanish</a>
-            <a href="#works" class="btn btn-outline">Ishlarimizni ko'ring</a>
-        </div>
-    </section>
-
-    <!-- STATISTIKA -->
-    <div class="stats">
-        <div class="stat-item">
-            <span class="stat-number">208+</span>
-            <span class="stat-label">Bajarilgan loyihalar</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-number">9,240+</span>
-            <span class="stat-label">Instagram obunachilar</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-number">1.1M</span>
-            <span class="stat-label">Oylik ko'rishlar</span>
-        </div>
-        <div class="stat-item">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Mijoz mamnunligi</span>
-        </div>
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Premium fasad dizayni</div>
+    <h1>Sifatli Fasad.</h1>
+    <div class="tagline">Tyaga ustun. Biz bilan yuksaling.</div>
+    <p class="lead">Zamonaviy villa va xonadonlar uchun professional yechimlar. O’z loyihangizni bugun boshlang.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/998900009033" target="_blank" rel="noopener">WhatsApp orqali bog’lanish</a>
+      <a class="link" href="#works">Ishlarimizni ko’ring &rsaquo;</a>
     </div>
+  </div>
+</section>
 
-    <!-- XIZMATLAR -->
-    <section id="services">
-        <h2 class="section-title">Bizning Xizmatlar</h2>
-        <p class="section-subtitle">Professional jamoa bilan sifatli natija</p>
+<div class="stats reveal">
+  <div><span class="stat-n">208+</span><span class="stat-l">Bajarilgan loyihalar</span></div>
+  <div><span class="stat-n">9,240+</span><span class="stat-l">Instagram obunachilar</span></div>
+  <div><span class="stat-n">1.1M</span><span class="stat-l">Oylik ko’rishlar</span></div>
+  <div><span class="stat-n">100%</span><span class="stat-l">Mijoz mamnunligi</span></div>
+</div>
 
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">️</div>
-                <h3>Premium Fasadlar</h3>
-                <p>Zamonaviy va klassik uslubdagi fasad dizaynlari. Yuqori sifatli materiallar bilan.</p>
-            </div>
+<section class="sec alt" id="services">
+  <div class="wrap">
+    <h2 class="reveal">Bizning xizmatlar.</h2>
+    <p class="sub reveal">Professional jamoa bilan sifatli natija.</p>
+    <div class="grid2">
+      <article class="svc reveal"><small>01</small><h3>Premium fasadlar</h3><p>Zamonaviy va klassik uslubdagi fasad dizaynlari. Yuqori sifatli materiallar bilan.</p></article>
+      <article class="svc reveal"><small>02</small><h3>Zamonaviy villalar</h3><p>Villa va kottejlar uchun individual loyihalar. Har bir mijoz uchun alohida yondashuv.</p></article>
+      <article class="svc reveal"><small>03</small><h3>Individual loyihalar</h3><p>Mijoz talablariga moslashtirilgan noyob dizayn yechimlari.</p></article>
+      <article class="svc reveal"><small>04</small><h3>Professional ustalar</h3><p>Tajribali mutaxassislar jamoasi. Sifat kafolati va o’z vaqtida topshirish.</p></article>
+    </div>
+  </div>
+</section>
 
-            <div class="service-card">
-                <div class="service-icon">🏠</div>
-                <h3>Zamonaviy Villalar</h3>
-                <p>Villa va kottejlar uchun individual loyihalar. Har bir mijoz uchun alohida yondashuv.</p>
-            </div>
+<section class="sec" id="works">
+  <div class="wrap">
+    <h2 class="reveal">Bajarilgan ishlar.</h2>
+    <p class="sub reveal">Sifat ishimizda ko’rinadi. Eng yaxshi loyihalarimiz.</p>
+    <div class="works">
+      <figure class="work reveal"><div class="media"><img src="ish1.jpg" alt="Ustunli balkon va fasad" loading="lazy" decoding="async"></div><figcaption class="cap"><h3>Ustunli balkon va fasad</h3><p>Ikki qavatli uy fasadidagi ustunlar, balkon va bezak belbog’lari.</p></figcaption></figure>
+      <figure class="work reveal"><div class="media"><img src="ish2.jpg" alt="Arkali kirish qismi" loading="lazy" decoding="async"></div><figcaption class="cap"><h3>Arkali kirish qismi</h3><p>Ustunli va naqshli kirish darvozasi, arkali dekorativ tuzilma.</p></figcaption></figure>
+      <figure class="work reveal"><div class="media"><img src="ish3.jpg" alt="Ustunli deraza dizayni" loading="lazy" decoding="async"></div><figcaption class="cap"><h3>Ustunli deraza dizayni</h3><p>Deraza atrofidagi ustunlar, arka va panel bezaklari.</p></figcaption></figure>
+      <figure class="work reveal"><div class="media"><video src="ish4.mp4" poster="p4.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Villa hovlisi videosi"></video></div><figcaption class="cap"><h3>Villa hovlisi</h3><p>Fasad ishlari jarayoni: ustunlar va balkonli villa.</p></figcaption></figure>
+      <figure class="work reveal"><div class="media"><video src="ish5.mp4" poster="p5.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ichki bezak videosi"></video></div><figcaption class="cap"><h3>Ichki bezak</h3><p>Arkali devor panellari va kassetali shift bezagi.</p></figcaption></figure>
+      <figure class="work reveal"><div class="media"><video src="ish6.mp4" poster="p6.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ustun detali videosi"></video></div><figcaption class="cap"><h3>Ustun detali</h3><p>Ustun kapiteli va tanasidagi nozik ishlov.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
 
-            <div class="service-card">
-                <div class="service-icon"></div>
-                <h3>Individual Loyihalar</h3>
-                <p>Mijoz talablariga moslashtirilgan noyob dizayn yechimlari.</p>
-            </div>
+<section class="sec dark center">
+  <div class="wrap">
+    <h2 class="reveal">YouTube kanalimiz.</h2>
+    <p class="sub reveal">Bajarilgan ishlarimizni video formatda ko’ring. 1.1 million+ ko’rish.</p>
+    <a class="btn reveal" href="https://youtube.com/@sifatlifasad" target="_blank" rel="noopener">YouTube kanalga o’tish</a>
+  </div>
+</section>
 
-            <div class="service-card">
-                <div class="service-icon">⚙️</div>
-                <h3>Professional Ustalar</h3>
-                <p>Tajribali mutaxassislar jamoasi. Sifat kafolati va o'z vaqtida topshirish.</p>
-            </div>
-        </div>
-    </section>
+<section class="sec alt" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Bog’lanish.</h2>
+    <p class="sub reveal">Bepul maslahat olish uchun biz bilan bog’laning.</p>
+    <div class="person reveal"><h3>Mirjalol Abdusattorov</h3><p>Professional jamoa rahbari</p></div>
+    <div class="list reveal">
+      <a class="row" href="tel:+998900009033"><div><small>Telefon raqam</small><span class="v">+998 90 000 90 33</span></div><i aria-hidden="true">&rsaquo;</i></a>
+      <a class="row" href="https://wa.me/998900009033" target="_blank" rel="noopener"><div><small>WhatsApp</small><span class="v">+998 90 000 90 33</span></div><i aria-hidden="true">&rsaquo;</i></a>
+      <a class="row" href="https://www.instagram.com/sifatli_fasad" target="_blank" rel="noopener"><div><small>Instagram</small><span class="v">@sifatli_fasad</span></div><i aria-hidden="true">&rsaquo;</i></a>
+      <a class="row" href="https://youtube.com/@sifatlifasad" target="_blank" rel="noopener"><div><small>YouTube</small><span class="v">@sifatlifasad</span></div><i aria-hidden="true">&rsaquo;</i></a>
+      <div class="row"><div><small>Manzil</small><span class="v">Qo’qon shahri</span></div></div>
+    </div>
+    <div class="cta reveal"><a class="btn" href="https://wa.me/998900009033" target="_blank" rel="noopener">WhatsApp’da yozish</a></div>
+  </div>
+</section>
+</main>
 
-    <!-- PORTFOLIO -->
-    <section id="works">
-        <h2 class="section-title">Bajarilgan Ishlar</h2>
-        <p class="section-subtitle">Sifat ishimizda ko'rinadi — bizning eng yaxshi loyihalarimiz</p>
+<footer>
+  <b>Sifatli Fasad</b>
+  <p>Tyaga ustun. Biz bilan yuksaling.</p>
+  <p style="margin-top:10px">© 2026 Mirjalol Abdusattorov. Barcha huquqlar himoyalangan.</p>
+</footer>
 
-        <div class="portfolio-grid">
-            <div class="work-card">
-                <img src="ish1.jpg" alt="Ustunli balkon va fasad" loading="lazy">
-                <div class="work-info">
-                    <h3>Ustunli balkon va fasad</h3>
-                    <p>Ikki qavatli uy fasadidagi ustunlar, balkon va bezak belbog'lari.</p>
-                </div>
-            </div>
-            <div class="work-card">
-                <img src="ish2.jpg" alt="Arkali kirish qismi" loading="lazy">
-                <div class="work-info">
-                    <h3>Arkali kirish qismi</h3>
-                    <p>Ustunli va naqshli kirish darvozasi, arkali dekorativ tuzilma.</p>
-                </div>
-            </div>
-            <div class="work-card">
-                <img src="ish3.jpg" alt="Ustunli deraza dizayni" loading="lazy">
-                <div class="work-info">
-                    <h3>Ustunli deraza dizayni</h3>
-                    <p>Deraza atrofidagi ustunlar, arka va panel bezaklari.</p>
-                </div>
-            </div>
-            <div class="work-card">
-                <video src="ish4.mp4" poster="p4.jpg" autoplay muted loop playsinline preload="metadata"></video>
-                <div class="work-info">
-                    <h3>Villa hovlisi</h3>
-                    <p>Fasad ishlari jarayoni: ustunlar va balkonli villa.</p>
-                </div>
-            </div>
-            <div class="work-card">
-                <video src="ish5.mp4" poster="p5.jpg" autoplay muted loop playsinline preload="metadata"></video>
-                <div class="work-info">
-                    <h3>Ichki bezak</h3>
-                    <p>Arkali devor panellari va kassetali shift bezagi.</p>
-                </div>
-            </div>
-            <div class="work-card">
-                <video src="ish6.mp4" poster="p6.jpg" autoplay muted loop playsinline preload="metadata"></video>
-                <div class="work-info">
-                    <h3>Ustun detali</h3>
-                    <p>Ustun kapiteli va tanasidagi nozik ishlov.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- YOUTUBE -->
-    <section class="youtube-section">
-        <h2 class="section-title">📺 YouTube Kanalimiz</h2>
-        <p class="section-subtitle">Bajarilgan ishlarimizni video formatda ko'ring. 1.1 million+ ko'rish!</p>
-        <a href="https://youtube.com/@sifatlifasad" target="_blank" class="youtube-btn">
-            ▶️ YouTube kanalga o'tish
-        </a>
-    </section>
-
-    <!-- ALOQA -->
-    <section class="contact-section" id="contact">
-        <h2 class="section-title">Bog'lanish</h2>
-        <p class="section-subtitle">Bepul maslahat olish uchun biz bilan bog'laning</p>
-
-        <div class="contact-container">
-            <h3 class="contact-name">Mirjalol Abdusattorov</h3>
-            <p class="contact-role">Professional jamoa rahbari</p>
-
-            <a href="tel:+998900009033" class="contact-item">
-                <span class="icon">📞</span>
-                <div>
-                    <span class="label">Telefon raqam</span>
-                    <span class="text">+998 90 000 90 33</span>
-                </div>
-            </a>
-
-            <a href="https://wa.me/998900009033" target="_blank" class="contact-item">
-                <span class="icon">💬</span>
-                <div>
-                    <span class="label">WhatsApp</span>
-                    <span class="text">+998 90 000 90 33</span>
-                </div>
-            </a>
-
-            <a href="https://www.instagram.com/sifatli_fasad" target="_blank" class="contact-item">
-                <span class="icon">📷</span>
-                <div>
-                    <span class="label">Instagram</span>
-                    <span class="text">@sifatli_fasad</span>
-                </div>
-            </a>
-
-            <a href="https://youtube.com/@sifatlifasad" target="_blank" class="contact-item">
-                <span class="icon">📺</span>
-                <div>
-                    <span class="label">YouTube</span>
-                    <span class="text">@sifatlifasad</span>
-                </div>
-            </a>
-
-            <div class="contact-item" style="cursor: default;">
-                <span class="icon">📍</span>
-                <div>
-                    <span class="label">Manzil</span>
-                    <span class="text">Qo'qon shahri</span>
-                </div>
-            </div>
-
-            <div class="social-links">
-                <a href="https://www.instagram.com/sifatli_fasad" target="_blank" class="social-btn instagram">
-                    📷 Instagram
-                </a>
-                <a href="https://wa.me/998900009033" target="_blank" class="social-btn whatsapp">
-                    💬 WhatsApp
-                </a>
-                <a href="https://youtube.com/@sifatlifasad" target="_blank" class="social-btn youtube">
-                    ▶️ YouTube
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="logo-text">SIFATLI <span style="color: #dc2626;">FASAD</span></div>
-        <p style="margin-bottom: 10px;">Tyaga Ustun • Biz bilan yuksaling</p>
-        <p style="opacity: 0.7; font-size: 14px;">© 2026 Mirjalol Abdusattorov. Barcha huquqlar himoyalangan.</p>
-    </footer>
-
+<script>
+(function(){
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }
+  if(rm){document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.setAttribute('controls','')})}
+})();
+</script>
 </body>
 </html>
